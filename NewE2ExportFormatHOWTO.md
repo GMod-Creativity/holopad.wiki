@@ -1,160 +1,196 @@
 Some people are getting confused about the new Holopad E2 export format so here's a quick-start tutorial on how to understand and write code for the new exported code.
+***
 
-### Export 2
+
+# Export 2
 Here's an example export of a holo model using Export 2;
 
 ```
 @name Holopad Export
-```
 
-Holograms authored by Unnamed on 28/08/2012\
-Exported from Holopad 26/08/2012 by Bubbus\
-Thanks to Vercas for the original E2 export template!
-
-FOR AN EXPLANATION OF THE CODE BELOW, VISIT http://code.google.com/p/holopad/wiki/NewE2ExportFormatHOWTO
-
-Hologram spawning data
-```
-@persist [Holos Clips]:table HolosSpawned HolosStep LastHolo TotalHolos @persist E:entity
-
+#####
+# Holograms authored by Unnamed on 28/08/2012
+# Exported from Holopad 26/08/2012 by Bubbus
+# Thanks to Vercas for the original E2 export template!
 #
-if (first() | duped()) { E = entity()
+# FOR AN EXPLANATION OF THE CODE BELOW, VISIT http://code.google.com/p/holopad/wiki/NewE2ExportFormatHOWTO
+##### 
 
-function number addHolo(Pos:vector, Scale:vector, Colour:vector4, Angles:angle, Model:string, Material:string, Parent:number)
+#####
+# Hologram spawning data
+@persist [Holos Clips]:table HolosSpawned HolosStep LastHolo TotalHolos
+@persist E:entity
+#####
+
+
+if (first() | duped())
 {
-    if (holoRemainingSpawns() < 1) {error("This model has too many holos to spawn! (" + TotalHolos + " holos!)"), return 0}
+    E = entity()
 
-    holoCreate(LastHolo, E:toWorld(Pos), Scale, E:toWorld(Angles))
-    holoModel(LastHolo, Model)
-    holoMaterial(LastHolo, Material)
-    holoColor(LastHolo, vec(Colour), Colour:w())
-
-    if (Parent > 0) {holoParent(LastHolo, Parent)}
-    else {holoParent(LastHolo, E)}
-
-    local Key = LastHolo + "_"
-    local I=1
-    while (Clips:exists(Key + I))
+    function number addHolo(Pos:vector, Scale:vector, Colour:vector4, Angles:angle, Model:string, Material:string, Parent:number)
     {
-        holoClipEnabled(LastHolo, 1)
-        local ClipArr = Clips[Key+I, array]
-        holoClip(LastHolo, I, holoEntity(LastHolo):toLocal(E:toWorld(ClipArr[1, vector])), holoEntity(LastHolo):toLocalAxis(E:toWorldAxis(ClipArr[2, vector])), 0)
-        I++
+        if (holoRemainingSpawns() < 1) {error("This model has too many holos to spawn! (" + TotalHolos + " holos!)"), return 0}
+        
+        holoCreate(LastHolo, E:toWorld(Pos), Scale, E:toWorld(Angles))
+        holoModel(LastHolo, Model)
+        holoMaterial(LastHolo, Material)
+        holoColor(LastHolo, vec(Colour), Colour:w())
+
+        if (Parent > 0) {holoParent(LastHolo, Parent)}
+        else {holoParent(LastHolo, E)}
+
+        local Key = LastHolo + "_"
+        local I=1
+        while (Clips:exists(Key + I))
+        {
+            holoClipEnabled(LastHolo, 1)
+            local ClipArr = Clips[Key+I, array]
+            holoClip(LastHolo, I, holoEntity(LastHolo):toLocal(E:toWorld(ClipArr[1, vector])), holoEntity(LastHolo):toLocalAxis(E:toWorldAxis(ClipArr[2, vector])), 0)
+            I++
+        }
+        
+        return LastHolo
     }
 
-    return LastHolo
+    ##########
+    # HOLOGRAMS
+    
+
+    #[      ]#    Holos[1, array] = array(vec(-0.0000, 7.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
+    #[      ]#    Holos[2, array] = array(vec(0.0000, -0.2164, 1.0000), vec(0.5000, 0.9000, 0.2000), vec4(255, 255, 255, 255), ang(-0.0000, -90.0000, 0.0000), "right_prism", "", 0)
+        Clips["2_1", array] = array(vec(0.0374, -1.0455, 1.0000), vec(-0.0408, 0.9045, 0.4245))
+    #[      ]#    Holos[3, array] = array(vec(-0.0000, 1.0000, 0.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
+    #[      ]#    Holos[4, array] = array(vec(0.0000, 13.0000, 1.0000), vec(0.9000, 1.7000, 0.2000), vec4(255, 255, 255, 255), ang(0.0000, 0.0000, 0.0000), "cube", "", 0)
+    #[      ]#    Holos[5, array] = array(vec(-0.0000, 13.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
+    #[      ]#    Holos[6, array] = array(vec(-0.0000, 4.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
+    #[      ]#    Holos[7, array] = array(vec(-0.0000, 21.0000, 0.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
+    #[      ]#    Holos[8, array] = array(vec(-0.0000, 10.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
+    #[      ]#    Holos[9, array] = array(vec(-0.0000, 16.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
+    #[      ]#    Holos[10, array] = array(vec(0.0000, 13.0000, 3.0000), vec(0.8018, 0.8018, 0.4000), vec4(255, 255, 255, 255), ang(0.0000, 0.0000, 0.0000), "hq_rcylinder_thick", "", 0)
+    #[      ]#    Holos[11, array] = array(vec(-0.0000, 19.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
+    #[      ]#    Holos[12, array] = array(vec(0.0000, 13.0000, 1.0000), vec(0.7000, 1.0000, 0.3000), vec4(255, 255, 255, 255), ang(0.0000, 0.0000, 0.0000), "hq_rcube_thick", "", 0)
+    #[      ]#    Holos[13, array] = array(vec(0.0000, 4.0000, 4.0000), vec(0.1035, 0.1035, 0.8000), vec4(255, 255, 255, 255), ang(-0.0000, 0.0000, 90.0000), "hq_tube_thick", "", 0)
+    
+    ##########
+    
+    TotalHolos = Holos:count()
+    if (1 > holoClipsAvailable()) {error("A holo has too many clips to spawn on this server! (Max is " + holoClipsAvailable() + ")")}
 }
 
-##########
-# HOLOGRAMS
+
+#You may place code here if it doesn't require all of the holograms to be spawned.
 
 
-#[      ]#    Holos[1, array] = array(vec(-0.0000, 7.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
-#[      ]#    Holos[2, array] = array(vec(0.0000, -0.2164, 1.0000), vec(0.5000, 0.9000, 0.2000), vec4(255, 255, 255, 255), ang(-0.0000, -90.0000, 0.0000), "right_prism", "", 0)
-    Clips["2_1", array] = array(vec(0.0374, -1.0455, 1.0000), vec(-0.0408, 0.9045, 0.4245))
-#[      ]#    Holos[3, array] = array(vec(-0.0000, 1.0000, 0.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
-#[      ]#    Holos[4, array] = array(vec(0.0000, 13.0000, 1.0000), vec(0.9000, 1.7000, 0.2000), vec4(255, 255, 255, 255), ang(0.0000, 0.0000, 0.0000), "cube", "", 0)
-#[      ]#    Holos[5, array] = array(vec(-0.0000, 13.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
-#[      ]#    Holos[6, array] = array(vec(-0.0000, 4.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
-#[      ]#    Holos[7, array] = array(vec(-0.0000, 21.0000, 0.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
-#[      ]#    Holos[8, array] = array(vec(-0.0000, 10.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
-#[      ]#    Holos[9, array] = array(vec(-0.0000, 16.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
-#[      ]#    Holos[10, array] = array(vec(0.0000, 13.0000, 3.0000), vec(0.8018, 0.8018, 0.4000), vec4(255, 255, 255, 255), ang(0.0000, 0.0000, 0.0000), "hq_rcylinder_thick", "", 0)
-#[      ]#    Holos[11, array] = array(vec(-0.0000, 19.0000, -2.0000), vec(0.1981, 0.1981, 1.0000), vec4(255, 255, 255, 255), ang(-90.0000, 0.0000, 0.0000), "hq_cylinder", "", 0)
-#[      ]#    Holos[12, array] = array(vec(0.0000, 13.0000, 1.0000), vec(0.7000, 1.0000, 0.3000), vec4(255, 255, 255, 255), ang(0.0000, 0.0000, 0.0000), "hq_rcube_thick", "", 0)
-#[      ]#    Holos[13, array] = array(vec(0.0000, 4.0000, 4.0000), vec(0.1035, 0.1035, 0.8000), vec4(255, 255, 255, 255), ang(-0.0000, 0.0000, 90.0000), "hq_tube_thick", "", 0)
-
-##########
-
-TotalHolos = Holos:count()
-if (1 > holoClipsAvailable()) {error("A holo has too many clips to spawn on this server! (Max is " + holoClipsAvailable() + ")")}
-}
-
-You may place code here if it doesn't require all of the holograms to be spawned.
-if (HolosSpawned) { #Your code goes here if it needs all of the holograms to be spawned! } else { while (LastHolo <= Holos:count() & holoCanCreate() & perf()) { local Ar = Holos[LastHolo, array] addHolo(Ar[1, vector], Ar[2, vector], Ar[3, vector4], Ar[4, angle], Ar[5, string], Ar[6, string], Ar[7, number]) LastHolo++ }
-
-if (LastHolo > Holos:count())
+if (HolosSpawned)
 {
-    Holos:clear()
-    Clips:clear()
-    HolosSpawned = 1
-    E:setAlpha(0)
+    #Your code goes here if it needs all of the holograms to be spawned!
 }
+else
+{
+    while (LastHolo <= Holos:count() & holoCanCreate() & perf())
+    {
+        local Ar = Holos[LastHolo, array]
+        addHolo(Ar[1, vector], Ar[2, vector], Ar[3, vector4], Ar[4, angle], Ar[5, string], Ar[6, string], Ar[7, number])
+        LastHolo++
+    }
+    
+    if (LastHolo > Holos:count())
+    {
+        Holos:clear()
+        Clips:clear()
+        HolosSpawned = 1
+        E:setAlpha(0)
+    }
 
-interval(1000)
+    interval(1000)
 }
 ```
 
 This may be difficult to understand at first, so I'll break it down into chunks and explain each part;
 
-Chunk 1: addHolo
-```c
-
-``` function number addHolo(Pos:vector, Scale:vector, Colour:vector4, Angles:angle, Model:string, Material:string, Parent:number) { if (holoRemainingSpawns() < 1) {error("This model has too many holos to spawn! (" + TotalHolos + " holos!)"), return 0}
-
-    holoCreate(LastHolo, E:toWorld(Pos), Scale, E:toWorld(Angles))
-    holoModel(LastHolo, Model)
-    holoMaterial(LastHolo, Material)
-    holoColor(LastHolo, vec(Colour), Colour:w())
-
-    if (Parent > 0) {holoParent(LastHolo, Parent)}
-    else {holoParent(LastHolo, E)}
-
-    local Key = LastHolo + "_"
-    local I=1
-    while (Clips:exists(Key + I))
+## Chunk 1: addHolo
+```
+function number addHolo(Pos:vector, Scale:vector, Colour:vector4, Angles:angle, Model:string, Material:string, Parent:number)
     {
-        holoClipEnabled(LastHolo, 1)
-        local ClipArr = Clips[Key+I, array]
-        holoClip(LastHolo, I, holoEntity(LastHolo):toLocal(E:toWorld(ClipArr[1, vector])), holoEntity(LastHolo):toLocalAxis(E:toWorldAxis(ClipArr[2, vector])), 0)
-        I++
+        if (holoRemainingSpawns() < 1) {error("This model has too many holos to spawn! (" + TotalHolos + " holos!)"), return 0}
+        
+        holoCreate(LastHolo, E:toWorld(Pos), Scale, E:toWorld(Angles))
+        holoModel(LastHolo, Model)
+        holoMaterial(LastHolo, Material)
+        holoColor(LastHolo, vec(Colour), Colour:w())
+
+        if (Parent > 0) {holoParent(LastHolo, Parent)}
+        else {holoParent(LastHolo, E)}
+
+        local Key = LastHolo + "_"
+        local I=1
+        while (Clips:exists(Key + I))
+        {
+            holoClipEnabled(LastHolo, 1)
+            local ClipArr = Clips[Key+I, array]
+            holoClip(LastHolo, I, holoEntity(LastHolo):toLocal(E:toWorld(ClipArr[1, vector])), holoEntity(LastHolo):toLocalAxis(E:toWorldAxis(ClipArr[2, vector])), 0)
+            I++
+        }
+        
+        return LastHolo
     }
+```
 
-    return LastHolo
-}
-
-Error Checking
+### Error Checking
 addHolo is used to create each holo that you've made inside Holopad. The first line does exception checking to make sure we can spawn the model;
 
-```c
-
-if (holoRemainingSpawns() < 1) {error("This model has too many holos to spawn! (" + TotalHolos + " holos!)"), return 0} ```
+```
+if (holoRemainingSpawns() < 1) {error("This model has too many holos to spawn! (" + TotalHolos + " holos!)"), return 0}
+```
 
 If the remaining number of spawnable holos is ever 0 (e.g. less than 1), then we cannot add a holo, and therefore we cannot finish spawning the model.
 
-Holo creation
-```c
+### Holo creation
 
-holoCreate(LastHolo, E:toWorld(Pos), Scale, E:toWorld(Angles)) holoModel(LastHolo, Model) holoMaterial(LastHolo, Material) holoColor(LastHolo, vec(Colour), Colour:w()) ```
+```
+        holoCreate(LastHolo, E:toWorld(Pos), Scale, E:toWorld(Angles))
+        holoModel(LastHolo, Model)
+        holoMaterial(LastHolo, Material)
+        holoColor(LastHolo, vec(Colour), Colour:w())
+```
 
 Here, we create the holo and apply its characteristics. Notice the usage of E:toWorld. The holos are spawned local to E (the E2 chip). This means that the model will spawn at the same angles as the E2 chip - useful for a range of purposes.
 
-Parenting
-```c
+### Parenting
 
-if (Parent > 0) {holoParent(LastHolo, Parent)} else {holoParent(LastHolo, E)} ```
+```
+        if (Parent > 0) {holoParent(LastHolo, Parent)}
+        else {holoParent(LastHolo, E)}
+```
 
 In this segment we figure out how to parent the holo. If you didn't define a parent for the holo inside Holopad, the holo becomes parented to the E2 chip - allowing you to move the holo model around with the E2 chip. You can modify this segment in many ways to produce different behaviour. If you want your holo model to stay still after spawning, remove the else line. If you want to parent all of your holos to a single holo so you can use holoPos to move the entire model, replace the segment with this one;
 
-```c
-
 ```
-
-Place this in the E2 definitions;
+# Place this in the E2 definitions;
 @persist BASEHOLO
 
-Place this line at the top of the first() block;
-BASEHOLO =
+# Place this line at the top of the first() block;
+BASEHOLO = <any holo number>
 
-    if (Parent > 0) {holoParent(LastHolo, Parent)}
-    elseif (LastHolo != BASEHOLO) {holoParent(LastHolo, BASEHOLO)}
+        if (Parent > 0) {holoParent(LastHolo, Parent)}
+        elseif (LastHolo != BASEHOLO) {holoParent(LastHolo, BASEHOLO)}
+```
 
-Clipping Planes
-```c
+### Clipping Planes
 
-``` local Key = LastHolo + "_" local I=1 while (Clips:exists(Key + I)) { holoClipEnabled(LastHolo, 1) local ClipArr = Clips[Key+I, array] holoClip(LastHolo, I, holoEntity(LastHolo):toLocal(E:toWorld(ClipArr[1, vector])), holoEntity(LastHolo):toLocalAxis(E:toWorldAxis(ClipArr[2, vector])), 0) I++ }
+```
+        local Key = LastHolo + "_"
+        local I=1
+        while (Clips:exists(Key + I))
+        {
+            holoClipEnabled(LastHolo, 1)
+            local ClipArr = Clips[Key+I, array]
+            holoClip(LastHolo, I, holoEntity(LastHolo):toLocal(E:toWorld(ClipArr[1, vector])), holoEntity(LastHolo):toLocalAxis(E:toWorldAxis(ClipArr[2, vector])), 0)
+            I++
+        }
 
-    return LastHolo
+        return LastHolo
+```
 
 In the Hologram definitions (see below), we create clip plane definitions. Clip planes are stored by a string index of the format "_". In the segment above, we use this fact along with a loop to discover all of the clip planes that belong to the holo (if any exist), and then apply the clipping planes to the holo.
 
