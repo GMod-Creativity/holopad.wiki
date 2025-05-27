@@ -298,7 +298,7 @@ Regardless of what happens, we pause the chip for a second to allow the ops to "
 # How to use the holos in your code
 Because the indices in the Holos array correspond directly to the holo index once spawned, you can use the Holos index in your code.
 
-For example, we find the pointer holo in a speedometer and rotate it to display the speed; (thanks to [irontires](http://facepunch.com/member.php?u=423354) for this example)
+For example, we find the pointer holo in a speedometer and rotate it to display the speed; (thanks to **irontires** [Steam](https://steamcommunity.com/id/generalwrex) [GitHub](https://github.com/generalwrex) for this example)
 
 ```
 #[ pointer ]#   Holos[6, array] = array(vec(0.0000, -32.9132, 41.2338), vec(0.3000, 0.3000, 13.0740), vec4(255, 255, 255, 255),ang(0.0000, 180.0000, 0.0000), "hq_rcylinder", "", 0)
@@ -341,7 +341,7 @@ if (HolosSpawned)
 }
 ```
 
-Notice that in holoAng, we use the constant named POINTER instead of the number 6. Because we store 6 inside POINTER, it means the same thing when the chip is run. But here's the important part - when you copy/paste the code from an old export to a new export (and the pointer's new index becomes 2), all you have to do is change POINTER = 6 to POINTER = 2 and the code will still work! This is good practice and I won't apologize for causing people to adopt it. This is also a good example of why **you should give names to your important holos!** It is very difficult to figure out where your important holos are if they don't have names.
+Notice that in holoAng, we use the constant named POINTER instead of the number 6. Because we store 6 inside POINTER, it means the same thing when the chip is run. But here's the important part - when you copy/paste the code from an old export to a new export (and the pointer's new index becomes 2), all you have to do is change `POINTER = 6` to `POINTER = 2` and the code will still work! This is good practice and I won't apologize for causing people to adopt it. This is also a good example of why **_you should give names to your important holos!_** It is very difficult to figure out where your important holos are if they don't have names.
 
 # Final words
 I hope I've demonstrated that Export 2 isn't too scary if you understand all the parts, and that writing code for your Holopad exports is easier than ever! Thanks for using Holopad and I wish you luck and fun in all your projects with it.
