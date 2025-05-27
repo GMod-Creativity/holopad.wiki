@@ -6,4 +6,4 @@ Type sv_allowcslua 1, then press enter.
 If you're not allowed to change sv_allowcslua, get an admin to do it for you!
 Type lua_openscript_cl autorun/client/holopad.lua, then press enter.
 Type holopad, then press enter
-If this did not work, **SEND ANY ERRORS (YELLOW TEXT IN CONSOLE) TO [ISSUES](https://github.com/GMod-Creativity/holopad/issues)!!!**
+If this did not work, **SEND ANY ERRORS (YELLOW TEXT IN CONSOLE) TO [ISSUES](https://github.com/GMod-Creativity/holopad2/issues)!!!**
