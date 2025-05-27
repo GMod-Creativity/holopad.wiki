@@ -1,21 +1,20 @@
 Some people are getting confused about the new Holopad E2 export format so here's a quick-start tutorial on how to understand and write code for the new exported code.
 
-Export 2
+### Export 2
 Here's an example export of a holo model using Export 2;
 
-```c
+```
+@name Holopad Export
+```
 
-``` @name Holopad Export
-
-#
-Holograms authored by Unnamed on 28/08/2012
-Exported from Holopad 26/08/2012 by Bubbus
+Holograms authored by Unnamed on 28/08/2012\
+Exported from Holopad 26/08/2012 by Bubbus\
 Thanks to Vercas for the original E2 export template!
-#
 
 FOR AN EXPLANATION OF THE CODE BELOW, VISIT http://code.google.com/p/holopad/wiki/NewE2ExportFormatHOWTO
-#
+
 Hologram spawning data
+```
 @persist [Holos Clips]:table HolosSpawned HolosStep LastHolo TotalHolos @persist E:entity
 
 #
@@ -84,6 +83,7 @@ if (LastHolo > Holos:count())
 
 interval(1000)
 }
+```
 
 This may be difficult to understand at first, so I'll break it down into chunks and explain each part;
 
