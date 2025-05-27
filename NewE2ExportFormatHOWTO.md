@@ -196,122 +196,152 @@ In the Hologram definitions (see below), we create clip plane definitions. Clip 
 
 After we've applied the clipping planes, the holo is fully created. We can return the Holo's index and then exit the function.
 
-Chunk 2: Hologram Definitions
+## Chunk 2: Hologram Definitions
+
 Notice the addHolo function header;
 
-```c
-
-function number addHolo(Pos:vector, Scale:vector, Colour:vector4, Angles:angle, Model:string, Material:string, Parent:number) ```
+```
+function number addHolo(Pos:vector, Scale:vector, Colour:vector4, Angles:angle, Model:string, Material:string, Parent:number)
+```
 
 This header defines the order in which the holo information appears in the holo definitions. Positon first, then Scale second, Colour third... The holo index is the same as the holo's array index.
 
 Therefore, the holo definitions follow this form;
 
-```c
-
 ```
-
-[ ]# Holos[, array] = array(Position, Scale, Colour, Angles, Model, Material, Parent)
+#[ <Holo's name> ]#    Holos[<Holo index>, array] = array(Position, Scale, Colour, Angles, Model, Material, Parent)
+```
 
 Notice that the colour is stored as a 4-dimensional vector. The XYZW elements translate to RGBA respectively. Model can be a holo model name or, if holoModelAny is installed, it may be a full model path. Parent may be any number in the holo indices, or 0 to represent "no parent".
 
-Clip definitions
+### Clip definitions
+
 Although less obvious than the Holo definitions, the Clip definitions follow this form;
 
-```c
-
-Clips["<Holo index>_<Clip index>", array] = array(Clip center position, Clip normal direction) ```
+```
+Clips["<Holo index>_<Clip index>", array] = array(Clip center position, Clip normal direction)
+```
 
 As mentioned in the addHolo section, the Clip index is the parent holo's number and the clip's number, separated by an underscore.
 
-### Chunk 3: Custom code
-```c
+## Chunk 3: Custom code
 
 ```
+#You may place code here if it doesn't require all of the holograms to be spawned.
 
-You may place code here if it doesn't require all of the holograms to be spawned.
-if (HolosSpawned) { #Your code goes here if it needs all of the holograms to be spawned! }
+
+if (HolosSpawned)
+{
+    #Your code goes here if it needs all of the holograms to be spawned!
+}
+```
 
 Can't say much more than the comments do. The code in the second part only gets run once all of the holograms have finished being spawned. You should only use the first part for code which doesn't use the holos, or code that automatically detects which holos are currently spawned.
 
-### Chunk 4: Holo spawn loop
-```c
+## Chunk 4: Holo spawn loop
 
-``` else { while (LastHolo <= Holos:count() & holoCanCreate() & perf()) { local Ar = Holos[LastHolo, array] addHolo(Ar[1, vector], Ar[2, vector], Ar[3, vector4], Ar[4, angle], Ar[5, string], Ar[6, string], Ar[7, number]) LastHolo++ }
-
-if (LastHolo > Holos:count())
+```
+else
 {
-    Holos:clear()
-    Clips:clear()
-    HolosSpawned = 1
-    E:setAlpha(0)
-}
+    while (LastHolo <= Holos:count() & holoCanCreate() & perf())
+    {
+        local Ar = Holos[LastHolo, array]
+        addHolo(Ar[1, vector], Ar[2, vector], Ar[3, vector4], Ar[4, angle], Ar[5, string], Ar[6, string], Ar[7, number])
+        LastHolo++
+    }
+    
+    if (LastHolo > Holos:count())
+    {
+        Holos:clear()
+        Clips:clear()
+        HolosSpawned = 1
+        E:setAlpha(0)
+    }
 
-interval(1000)
+    interval(1000)
 }
+```
 
 This code runs every second while the holos haven't finished spawning. If your holo model is huge (on most servers, if your model uses more than 30 holos) then the chip may take multiple seconds to finish spawning your model.
 
-The loop
-```c
+### The loop
 
-while (LastHolo <= Holos:count() & holoCanCreate() & perf()) { local Ar = Holos[LastHolo, array] addHolo(Ar[1, vector], Ar[2, vector], Ar[3, vector4], Ar[4, angle], Ar[5, string], Ar[6, string], Ar[7, number]) LastHolo++ } ```
+```
+    while (LastHolo <= Holos:count() & holoCanCreate() & perf())
+    {
+        local Ar = Holos[LastHolo, array]
+        addHolo(Ar[1, vector], Ar[2, vector], Ar[3, vector4], Ar[4, angle], Ar[5, string], Ar[6, string], Ar[7, number])
+        LastHolo++
+    }
+```
 
 This is where the work gets done. While we are still able to process holos (holoCanCreate tells us if we're still allowed to spawn holos, and perf() tells us when to take a break to stop us breaking the chip ), we select a holo from the holo definitions and we create it. This allows us to create as many holos as we can in a single go.
 
-Checking afterwards
-```c
+### Checking afterwards
 
-``` if (LastHolo > Holos:count()) { Holos:clear() Clips:clear() HolosSpawned = 1 E:setAlpha(0) }
+```
+    if (LastHolo > Holos:count())
+    {
+        Holos:clear()
+        Clips:clear()
+        HolosSpawned = 1
+        E:setAlpha(0)
+    }
 
-interval(1000)
+    interval(1000)
+```
 
 After we're done in the loop above, we need to check where we stopped because we can exit the loop for three reasons - we've achieved success, we've temporarily run out of holos or we've been working too hard. Because we only care about success, we check to see if we've spawned the last holo. Because we spawn the holos in order, all we have to do is check if the last holo has been spawned. If it has, we declare success and we clean up the holo and clip definitions to save space.
 
 Regardless of what happens, we pause the chip for a second to allow the ops to "cool down" and allow our holo allowance to reset. This has the side effect of stopping the chip after success - the side effects are beneficial here also.
 
-## How to use the holos in your code
+# How to use the holos in your code
 Because the indices in the Holos array correspond directly to the holo index once spawned, you can use the Holos index in your code.
 
 For example, we find the pointer holo in a speedometer and rotate it to display the speed; (thanks to [irontires](http://facepunch.com/member.php?u=423354) for this example)
 
-```c
-
 ```
-
-[ pointer ]# Holos[6, array] = array(vec(0.0000, -32.9132, 41.2338), vec(0.3000, 0.3000, 13.0740), vec4(255, 255, 255, 255),ang(0.0000, 180.0000, 0.0000), "hq_rcylinder", "", 0)
+#[ pointer ]#   Holos[6, array] = array(vec(0.0000, -32.9132, 41.2338), vec(0.3000, 0.3000, 13.0740), vec4(255, 255, 255, 255),ang(0.0000, 180.0000, 0.0000), "hq_rcylinder", "", 0)
 ...
 
-if (HolosSpawned) { #Your code goes here if it needs all of the holograms to be spawned!
+if (HolosSpawned)
+{
+    #Your code goes here if it needs all of the holograms to be spawned!
 
-local Degrees = (Car:vel():length() / MaxSpeed) * 360
+    local Degrees = (Car:vel():length() / MaxSpeed) * 360
 
-holoAng(6, E:toWorld(ang(0,Degrees,0)))
+    holoAng(6, E:toWorld(ang(0,Degrees,0)))
 }
+```
 
 **BE AWARE:** The holo indices do not stay the same when you export! If your pointer holo is 6, it might change to be number 2 or 5 or 10000 the next time you export to E2. Therefore, it is good practice to use CONSTANTS to store your holo indices. Here's an example;
 
 ```
-```c
+@persist POINTER
 
-``` @persist POINTER
+if (first())
+{
+    ...
 
-if (first()) { ...
+    #[ pointer ]#   Holos[6, array] = array(vec(0.0000, -32.9132, 41.2338), vec(0.3000, 0.3000, 13.0740), vec4(255, 255, 255, 255),ang(0.0000, 180.0000, 0.0000), "hq_rcylinder", "", 0)
 
-#[ pointer ]#   Holos[6, array] = array(vec(0.0000, -32.9132, 41.2338), vec(0.3000, 0.3000, 13.0740), vec4(255, 255, 255, 255),ang(0.0000, 180.0000, 0.0000), "hq_rcylinder", "", 0)
-POINTER = 6 }
+   POINTER = 6
+}
 
 ...
 
-if (HolosSpawned) { #Your code goes here if it needs all of the holograms to be spawned!
 
-local Degrees = (Car:vel():length() / MaxSpeed) * 360
+if (HolosSpawned)
+{
+    #Your code goes here if it needs all of the holograms to be spawned!
 
-holoAng(POINTER, E:toWorld(ang(0,Degrees,0)))
+    local Degrees = (Car:vel():length() / MaxSpeed) * 360
+
+    holoAng(POINTER, E:toWorld(ang(0,Degrees,0)))
 }
 ```
 
 Notice that in holoAng, we use the constant named POINTER instead of the number 6. Because we store 6 inside POINTER, it means the same thing when the chip is run. But here's the important part - when you copy/paste the code from an old export to a new export (and the pointer's new index becomes 2), all you have to do is change POINTER = 6 to POINTER = 2 and the code will still work! This is good practice and I won't apologize for causing people to adopt it. This is also a good example of why **you should give names to your important holos!** It is very difficult to figure out where your important holos are if they don't have names.
 
-### Final words
+# Final words
 I hope I've demonstrated that Export 2 isn't too scary if you understand all the parts, and that writing code for your Holopad exports is easier than ever! Thanks for using Holopad and I wish you luck and fun in all your projects with it.
